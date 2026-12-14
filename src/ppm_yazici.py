@@ -6,8 +6,16 @@ def ppm_kaydet(dosya_adi, genislik, yukseklik, piksel_matrisi):
     if not dosya_adi.endswith(".ppm"):
         dosya_adi += ".ppm"
 
+    # Bu dosyanın bulunduğu src klasöründen bir üstteki ana proje klasörüne çıkar
+    ana_klasor = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    cikti_klasoru = os.path.join(ana_klasor, "ornekler")
+
+    # ornekler klasörü yoksa otomatik oluşturur, zaten varsa hata vermez
+    os.makedirs(cikti_klasoru, exist_ok=True)
+    tam_yol = os.path.join(cikti_klasoru, dosya_adi)
+
     # Dosyayı yazma ("w") modunda açar; with bloğu bitince dosyayı güvenle kapatır
-    with open(dosya_adi, "w", encoding="utf-8") as dosya:
+    with open(tam_yol, "w", encoding="utf-8") as dosya:
         # PPM başlık (header) satırlarını yazar
         dosya.write("P3\n")
         dosya.write(f"{genislik} {yukseklik}\n")
@@ -21,16 +29,14 @@ def ppm_kaydet(dosya_adi, genislik, yukseklik, piksel_matrisi):
             # Satırdaki tüm pikselleri boşlukla birleştirip alt satıra geçer
             dosya.write(" ".join(satir_metni) + "\n")
 
-    return dosya_adi
+    return tam_yol
 
 
 # Dosya doğrudan çalıştırıldığında fonksiyonu test etmek için küçük bir deneme
 if __name__ == "__main__":
-    # 2x2 piksel test matrisi: Üstte Kırmızı-Yeşil, altta Mavi-Beyaz
     test_matrisi = [
         [(255, 0, 0), (0, 255, 0)],
         [(0, 0, 255), (255, 255, 255)]
     ]
     olusan_dosya = ppm_kaydet("test_gorsel.ppm", 2, 2, test_matrisi)
     print(f"Görsel başarıyla oluşturuldu: {olusan_dosya}")
-    print("Dosya konumu:", os.path.abspath(olusan_dosya))
