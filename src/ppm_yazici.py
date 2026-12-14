@@ -1,5 +1,6 @@
-# Bu modül, 2 boyutlu RGB piksel matrisini P3 formatında .ppm dosyasına kaydeder.
+import os
 
+# Bu modül, 2 boyutlu RGB piksel matrisini P3 formatında .ppm dosyasına kaydeder.
 def ppm_kaydet(dosya_adi, genislik, yukseklik, piksel_matrisi):
     # Kullanıcı uzantı yazmayı unutursa dosya adının sonuna .ppm ekler
     if not dosya_adi.endswith(".ppm"):
@@ -32,3 +33,4 @@ if __name__ == "__main__":
     ]
     olusan_dosya = ppm_kaydet("test_gorsel.ppm", 2, 2, test_matrisi)
     print(f"Görsel başarıyla oluşturuldu: {olusan_dosya}")
+    print("Dosya konumu:", os.path.abspath(olusan_dosya))
