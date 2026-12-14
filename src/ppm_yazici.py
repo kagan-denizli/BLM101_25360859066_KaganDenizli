@@ -1,0 +1,34 @@
+# Bu modül, 2 boyutlu RGB piksel matrisini P3 formatında .ppm dosyasına kaydeder.
+
+def ppm_kaydet(dosya_adi, genislik, yukseklik, piksel_matrisi):
+    # Kullanıcı uzantı yazmayı unutursa dosya adının sonuna .ppm ekler
+    if not dosya_adi.endswith(".ppm"):
+        dosya_adi += ".ppm"
+
+    # Dosyayı yazma ("w") modunda açar; with bloğu bitince dosyayı güvenle kapatır
+    with open(dosya_adi, "w", encoding="utf-8") as dosya:
+        # PPM başlık (header) satırlarını yazar
+        dosya.write("P3\n")
+        dosya.write(f"{genislik} {yukseklik}\n")
+        dosya.write("255\n")
+
+        # Matristeki her satırı ve o satırdaki her (R, G, B) pikselini dolaşır
+        for satir in piksel_matrisi:
+            satir_metni = []
+            for r, g, b in satir:
+                satir_metni.append(f"{r} {g} {b}")
+            # Satırdaki tüm pikselleri boşlukla birleştirip alt satıra geçer
+            dosya.write(" ".join(satir_metni) + "\n")
+
+    return dosya_adi
+
+
+# Dosya doğrudan çalıştırıldığında fonksiyonu test etmek için küçük bir deneme
+if __name__ == "__main__":
+    # 2x2 piksel test matrisi: Üstte Kırmızı-Yeşil, altta Mavi-Beyaz
+    test_matrisi = [
+        [(255, 0, 0), (0, 255, 0)],
+        [(0, 0, 255), (255, 255, 255)]
+    ]
+    olusan_dosya = ppm_kaydet("test_gorsel.ppm", 2, 2, test_matrisi)
+    print(f"Görsel başarıyla oluşturuldu: {olusan_dosya}")
